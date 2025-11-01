@@ -1,0 +1,1029 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Check-In Management System</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :where([class^="ri-"])::before {
+            content: "\f3c2";
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <div class="font-['Pacifico'] text-2xl text-primary">Your Brand Logo</div>
+                    <div class="hidden md:flex space-x-8">
+                        <a href="#" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="#" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Properties</a>
+                        <a href="#" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Questions</a>
+                        <a href="#" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Guests</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-primary text-white px-4 py-2 !rounded-button whitespace-nowrap text-sm font-medium hover:bg-blue-600">
+                        Add Property
+                    </button>
+                    <div class="w-8 h-8 flex items-center justify-center">
+                        <i class="ri-user-line text-gray-500"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-sm h-screen sticky top-0">
+            <div class="p-6">
+                <nav class="space-y-2">
+                    <a href="#dashboard" class="bg-primary text-white flex items-center px-4 py-3 rounded-lg text-sm font-medium">
+                        <div class="w-5 h-5 flex items-center justify-center mr-3">
+                            <i class="ri-dashboard-line"></i>
+                        </div>
+                        Dashboard
+                    </a>
+                    <a href="#properties" class="text-gray-700 hover:bg-gray-100 flex items-center px-4 py-3 rounded-lg text-sm font-medium">
+                        <div class="w-5 h-5 flex items-center justify-center mr-3">
+                            <i class="ri-building-line"></i>
+                        </div>
+                        Properties
+                    </a>
+                    <a href="#questions" class="text-gray-700 hover:bg-gray-100 flex items-center px-4 py-3 rounded-lg text-sm font-medium">
+                        <div class="w-5 h-5 flex items-center justify-center mr-3">
+                            <i class="ri-question-line"></i>
+                        </div>
+                        Questions
+                    </a>
+                    <a href="#pages" class="text-gray-700 hover:bg-gray-100 flex items-center px-4 py-3 rounded-lg text-sm font-medium">
+                        <div class="w-5 h-5 flex items-center justify-center mr-3">
+                            <i class="ri-file-text-line"></i>
+                        </div>
+                        Instruction Pages
+                    </a>
+                    <a href="#guests" class="text-gray-700 hover:bg-gray-100 flex items-center px-4 py-3 rounded-lg text-sm font-medium">
+                        <div class="w-5 h-5 flex items-center justify-center mr-3">
+                            <i class="ri-user-line"></i>
+                        </div>
+                        Guests
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="flex-1 p-8">
+            <!-- Dashboard Section -->
+            <div id="dashboard-content" class="section-content">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+                    <p class="text-gray-600">Manage your property check-in system</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Total Properties</p>
+                                <p class="text-2xl font-bold text-gray-900">12</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-primary/10 rounded-lg">
+                                <i class="ri-building-line text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Active Guests</p>
+                                <p class="text-2xl font-bold text-gray-900">34</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-secondary/10 rounded-lg">
+                                <i class="ri-user-line text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Check-ins Today</p>
+                                <p class="text-2xl font-bold text-gray-900">8</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-yellow-100 rounded-lg">
+                                <i class="ri-calendar-check-line text-yellow-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Pending Reviews</p>
+                                <p class="text-2xl font-bold text-gray-900">5</p>
+                            </div>
+                            <div class="w-12 h-12 flex items-center justify-center bg-red-100 rounded-lg">
+                                <i class="ri-time-line text-red-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100">
+                    <div class="p-6 border-b border-gray-100">
+                        <h2 class="text-lg font-semibold text-gray-900">Recent Check-ins</h2>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-primary text-white rounded-full font-medium">
+                                        JD
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">John Davis</p>
+                                        <p class="text-sm text-gray-600">Ocean View Suite - Room 301</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium text-gray-900">Checked in</p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-secondary text-white rounded-full font-medium">
+                                        SM
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Sarah Miller</p>
+                                        <p class="text-sm text-gray-600">Mountain Lodge - Cabin 15</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium text-gray-900">Checked in</p>
+                                    <p class="text-xs text-gray-500">4 hours ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 flex items-center justify-center bg-yellow-500 text-white rounded-full font-medium">
+                                        RJ
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-gray-900">Robert Johnson</p>
+                                        <p class="text-sm text-gray-600">City Center Apartment - Unit 42</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium text-gray-900">Checked in</p>
+                                    <p class="text-xs text-gray-500">6 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Properties Section -->
+            <div id="properties-content" class="section-content hidden">
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Properties</h1>
+                        <p class="text-gray-600">Manage your rental properties</p>
+                    </div>
+                    <button id="add-property-btn" class="bg-primary text-white px-6 py-3 !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                            <i class="ri-add-line"></i>
+                        </div>
+                        Add New Property
+                    </button>
+                </div>
+
+                <!-- Properties Table -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b border-gray-100">
+                                <tr>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Property Name</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Address</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Type</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Status</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">Ocean View Suite</div>
+                                        <div class="text-sm text-gray-600">Luxury beachfront property</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">123 Seaside Drive, Miami Beach, FL</td>
+                                    <td class="py-4 px-6 text-gray-600">Apartment</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium">Active</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <div class="flex space-x-2">
+                                            <button class="text-primary hover:text-blue-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-edit-line"></i>
+                                                </div>
+                                            </button>
+                                            <button class="text-red-500 hover:text-red-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">Mountain Lodge</div>
+                                        <div class="text-sm text-gray-600">Cozy cabin in the mountains</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">456 Pine Ridge Road, Aspen, CO</td>
+                                    <td class="py-4 px-6 text-gray-600">Cabin</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium">Active</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <div class="flex space-x-2">
+                                            <button class="text-primary hover:text-blue-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-edit-line"></i>
+                                                </div>
+                                            </button>
+                                            <button class="text-red-500 hover:text-red-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">City Center Apartment</div>
+                                        <div class="text-sm text-gray-600">Modern downtown living</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">789 Broadway Street, New York, NY</td>
+                                    <td class="py-4 px-6 text-gray-600">Apartment</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">Maintenance</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <div class="flex space-x-2">
+                                            <button class="text-primary hover:text-blue-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-edit-line"></i>
+                                                </div>
+                                            </button>
+                                            <button class="text-red-500 hover:text-red-600 p-2">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Section -->
+            <div id="questions-content" class="section-content hidden">
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Check-in Questions</h1>
+                        <p class="text-gray-600">Create questions to guide guests to appropriate instructions</p>
+                    </div>
+                    <button id="add-question-btn" class="bg-primary text-white px-6 py-3 !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                            <i class="ri-add-line"></i>
+                        </div>
+                        Add Question
+                    </button>
+                </div>
+
+                <!-- Question Form -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Create New Question</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Question Text</label>
+                            <textarea class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent resize-none" rows="3" placeholder="Enter your check-in question here..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-4">Answer Options</label>
+                            <div id="answers-container" class="space-y-4">
+                                <div class="answer-option bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium">1</div>
+                                        <input type="text" class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Answer option">
+                                        <select class="px-3 py-2 border border-gray-200 rounded-lg text-sm">
+                                            <option>Select instruction page</option>
+                                            <option>Standard Check-in Instructions</option>
+                                            <option>VIP Check-in Instructions</option>
+                                            <option>Late Check-in Instructions</option>
+                                        </select>
+                                        <button class="text-red-500 hover:text-red-600 p-2">
+                                            <div class="w-4 h-4 flex items-center justify-center">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="answer-option bg-gray-50 p-4 rounded-lg">
+                                    <div class="flex items-center space-x-4">
+                                        <div class="w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium">2</div>
+                                        <input type="text" class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Answer option">
+                                        <select class="px-3 py-2 border border-gray-200 rounded-lg text-sm">
+                                            <option>Select instruction page</option>
+                                            <option>Standard Check-in Instructions</option>
+                                            <option>VIP Check-in Instructions</option>
+                                            <option>Late Check-in Instructions</option>
+                                        </select>
+                                        <button class="text-red-500 hover:text-red-600 p-2">
+                                            <div class="w-4 h-4 flex items-center justify-center">
+                                                <i class="ri-delete-bin-line"></i>
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="add-answer-btn" class="mt-4 text-primary hover:text-blue-600 text-sm font-medium flex items-center">
+                                <div class="w-4 h-4 flex items-center justify-center mr-2">
+                                    <i class="ri-add-line"></i>
+                                </div>
+                                Add Answer Option
+                            </button>
+                        </div>
+
+                        <div class="flex justify-end space-x-4">
+                            <button class="px-6 py-3 border border-gray-200 text-gray-700 !rounded-button whitespace-nowrap font-medium hover:bg-gray-50">
+                                Cancel
+                            </button>
+                            <button class="px-6 py-3 bg-primary text-white !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                                Save Question
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pages Section -->
+            <div id="pages-content" class="section-content hidden">
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Instruction Pages</h1>
+                        <p class="text-gray-600">Create step-by-step check-in instructions</p>
+                    </div>
+                    <button id="add-page-btn" class="bg-primary text-white px-6 py-3 !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                            <i class="ri-add-line"></i>
+                        </div>
+                        Create Page
+                    </button>
+                </div>
+
+                <!-- Page Builder -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Page Builder</h3>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                        <!-- Page Settings -->
+                        <div class="lg:col-span-1">
+                            <div class="space-y-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Page Title</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Enter page title">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                                    <textarea class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-none" rows="3" placeholder="Brief description"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Property</label>
+                                    <select class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm">
+                                        <option>Select property</option>
+                                        <option>Ocean View Suite</option>
+                                        <option>Mountain Lodge</option>
+                                        <option>City Center Apartment</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Steps Builder -->
+                        <div class="lg:col-span-3">
+                            <div class="space-y-6">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="font-medium text-gray-900">Instruction Steps</h4>
+                                    <button id="add-step-btn" class="text-primary hover:text-blue-600 text-sm font-medium flex items-center">
+                                        <div class="w-4 h-4 flex items-center justify-center mr-2">
+                                            <i class="ri-add-line"></i>
+                                        </div>
+                                        Add Step
+                                    </button>
+                                </div>
+
+                                <div id="steps-container" class="space-y-4">
+                                    <div class="step-item border border-gray-200 rounded-lg p-6">
+                                        <div class="flex items-start space-x-4">
+                                            <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium flex-shrink-0">1</div>
+                                            <div class="flex-1 space-y-4">
+                                                <input type="text" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium" placeholder="Step title">
+                                                <textarea class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-none" rows="3" placeholder="Step description and instructions"></textarea>
+                                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                                                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 text-gray-400">
+                                                        <i class="ri-image-line text-2xl"></i>
+                                                    </div>
+                                                    <p class="text-sm text-gray-600 mb-2">Upload step image</p>
+                                                    <button class="text-primary hover:text-blue-600 text-sm font-medium">Choose file</button>
+                                                </div>
+                                            </div>
+                                            <button class="text-red-500 hover:text-red-600 p-2 flex-shrink-0">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="step-item border border-gray-200 rounded-lg p-6">
+                                        <div class="flex items-start space-x-4">
+                                            <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium flex-shrink-0">2</div>
+                                            <div class="flex-1 space-y-4">
+                                                <input type="text" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium" placeholder="Step title">
+                                                <textarea class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-none" rows="3" placeholder="Step description and instructions"></textarea>
+                                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                                                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 text-gray-400">
+                                                        <i class="ri-image-line text-2xl"></i>
+                                                    </div>
+                                                    <p class="text-sm text-gray-600 mb-2">Upload step image</p>
+                                                    <button class="text-primary hover:text-blue-600 text-sm font-medium">Choose file</button>
+                                                </div>
+                                            </div>
+                                            <button class="text-red-500 hover:text-red-600 p-2 flex-shrink-0">
+                                                <div class="w-4 h-4 flex items-center justify-center">
+                                                    <i class="ri-delete-bin-line"></i>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                                    <button class="px-6 py-3 border border-gray-200 text-gray-700 !rounded-button whitespace-nowrap font-medium hover:bg-gray-50">
+                                        Preview
+                                    </button>
+                                    <button class="px-6 py-3 bg-primary text-white !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                                        Save Page
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Guests Section -->
+            <div id="guests-content" class="section-content hidden">
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">Guest Management</h1>
+                        <p class="text-gray-600">Manage guest bookings and generate magic links</p>
+                    </div>
+                    <button id="add-guest-btn" class="bg-primary text-white px-6 py-3 !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                        <div class="w-5 h-5 flex items-center justify-center mr-2 inline-block">
+                            <i class="ri-add-line"></i>
+                        </div>
+                        Add Guest
+                    </button>
+                </div>
+
+                <!-- Guest Form -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Create Guest Booking</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter guest full name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter email address">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                            <input type="tel" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter phone number">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Property</label>
+                            <select class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                                <option>Select property</option>
+                                <option>Ocean View Suite</option>
+                                <option>Mountain Lodge</option>
+                                <option>City Center Apartment</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Check-in Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Check-out Date</label>
+                            <input type="date" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end space-x-4 mt-6">
+                        <button class="px-6 py-3 border border-gray-200 text-gray-700 !rounded-button whitespace-nowrap font-medium hover:bg-gray-50">
+                            Cancel
+                        </button>
+                        <button class="px-6 py-3 bg-primary text-white !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                            Create Booking
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guests List -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="text-lg font-semibold text-gray-900">Guest Bookings</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50 border-b border-gray-100">
+                                <tr>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Guest</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Property</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Check-in</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Check-out</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Status</th>
+                                    <th class="text-left py-4 px-6 font-medium text-gray-900">Magic Link</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">John Davis</div>
+                                        <div class="text-sm text-gray-600">john.davis@email.com</div>
+                                        <div class="text-sm text-gray-600">+1 (555) 123-4567</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">Ocean View Suite</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 15, 2024</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 18, 2024</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-secondary/10 text-secondary px-3 py-1 rounded-full text-sm font-medium">Checked In</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 !rounded-button whitespace-nowrap text-sm font-medium flex items-center">
+                                            <div class="w-4 h-4 flex items-center justify-center mr-2">
+                                                <i class="ri-link-line"></i>
+                                            </div>
+                                            Copy Link
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">Sarah Miller</div>
+                                        <div class="text-sm text-gray-600">sarah.miller@email.com</div>
+                                        <div class="text-sm text-gray-600">+1 (555) 987-6543</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">Mountain Lodge</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 20, 2024</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 23, 2024</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Confirmed</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 !rounded-button whitespace-nowrap text-sm font-medium flex items-center">
+                                            <div class="w-4 h-4 flex items-center justify-center mr-2">
+                                                <i class="ri-link-line"></i>
+                                            </div>
+                                            Copy Link
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-4 px-6">
+                                        <div class="font-medium text-gray-900">Robert Johnson</div>
+                                        <div class="text-sm text-gray-600">robert.johnson@email.com</div>
+                                        <div class="text-sm text-gray-600">+1 (555) 456-7890</div>
+                                    </td>
+                                    <td class="py-4 px-6 text-gray-600">City Center Apartment</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 25, 2024</td>
+                                    <td class="py-4 px-6 text-gray-600">Dec 28, 2024</td>
+                                    <td class="py-4 px-6">
+                                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">Pending</span>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <button class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2 !rounded-button whitespace-nowrap text-sm font-medium flex items-center">
+                                            <div class="w-4 h-4 flex items-center justify-center mr-2">
+                                                <i class="ri-link-line"></i>
+                                            </div>
+                                            Copy Link
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guest Check-in Experience Modal -->
+    <div id="guest-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-screen overflow-y-auto">
+                <!-- Guest Landing Page -->
+                <div id="guest-landing" class="guest-step p-8">
+                    <div class="text-center mb-8">
+                        <div class="font-['Pacifico'] text-3xl text-primary mb-2">Your Brand Logo</div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-2">Welcome to Ocean View Suite</h1>
+                        <p class="text-gray-600">Please confirm your information and upload your ID</p>
+                    </div>
+
+                    <div class="bg-gray-50 rounded-lg p-6 mb-8">
+                        <h3 class="font-semibold text-gray-900 mb-4">Booking Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                                <input type="text" value="John Davis" class="w-full px-3 py-2 border border-gray-200 rounded-lg bg-gray-100" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                                <input type="email" value="john.davis@email.com" class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                                <input type="tel" value="+1 (555) 123-4567" class="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Check-in Date</label>
+                                <input type="text" value="December 15, 2024" class="w-full px-3 py-2 border border-gray-200 rounded-lg bg-gray-100" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="block text-sm font-medium text-gray-700 mb-4">Upload Government Issued ID</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                            <div class="w-16 h-16 flex items-center justify-center mx-auto mb-4 text-gray-400">
+                                <i class="ri-upload-cloud-line text-3xl"></i>
+                            </div>
+                            <p class="text-gray-600 mb-2">Drag and drop your ID here, or click to browse</p>
+                            <button class="text-primary hover:text-blue-600 font-medium">Choose File</button>
+                        </div>
+                    </div>
+
+                    <button id="continue-to-question" class="w-full bg-primary text-white py-3 !rounded-button whitespace-nowrap font-medium hover:bg-blue-600">
+                        Continue to Check-in
+                    </button>
+                </div>
+
+                <!-- Question Page -->
+                <div id="guest-question" class="guest-step hidden p-8">
+                    <div class="text-center mb-8">
+                        <div class="font-['Pacifico'] text-2xl text-primary mb-4">Your Brand Logo</div>
+                        <h2 class="text-xl font-bold text-gray-900 mb-2">Ocean View Suite</h2>
+                    </div>
+
+                    <div class="text-center mb-8">
+                        <h1 class="text-2xl font-bold text-gray-900 mb-4">What time will you be arriving?</h1>
+                        <p class="text-gray-600">This helps us provide the right check-in instructions for you.</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <button class="answer-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-primary/5 transition-colors">
+                            <div class="font-medium text-gray-900">Before 3:00 PM (Standard Check-in)</div>
+                            <div class="text-sm text-gray-600">Regular front desk hours</div>
+                        </button>
+                        <button class="answer-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-primary/5 transition-colors">
+                            <div class="font-medium text-gray-900">After 6:00 PM (Late Check-in)</div>
+                            <div class="text-sm text-gray-600">Special after-hours instructions</div>
+                        </button>
+                        <button class="answer-btn w-full p-4 border-2 border-gray-200 rounded-lg text-left hover:border-primary hover:bg-primary/5 transition-colors">
+                            <div class="font-medium text-gray-900">VIP Early Check-in</div>
+                            <div class="text-sm text-gray-600">Premium service with concierge assistance</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Instructions Page -->
+                <div id="guest-instructions" class="guest-step hidden p-8">
+                    <div class="text-center mb-8">
+                        <div class="font-['Pacifico'] text-2xl text-primary mb-4">Your Brand Logo</div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-2">Check-in Instructions</h1>
+                        <p class="text-gray-600">Follow these steps to complete your check-in</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-bold flex-shrink-0">1</div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-2">Locate the Main Entrance</h3>
+                                    <p class="text-gray-600 mb-4">Enter through the main lobby doors facing the ocean. Look for the blue awning with our logo.</p>
+                                    <div class="bg-gray-100 rounded-lg p-4">
+                                        <img src="https://readdy.ai/api/search-image?query=Modern%20luxury%20hotel%20lobby%20entrance%20with%20blue%20awning%2C%20ocean%20view%2C%20glass%20doors%2C%20elegant%20reception%20area%2C%20bright%20natural%20lighting%2C%20professional%20hospitality%20setting&width=400&height=200&seq=entrance1&orientation=landscape" alt="Main entrance" class="w-full h-32 object-cover object-top rounded">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-bold flex-shrink-0">2</div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-2">Approach the Front Desk</h3>
+                                    <p class="text-gray-600 mb-4">Walk to the marble reception desk and provide your name and confirmation number to our staff.</p>
+                                    <div class="bg-gray-100 rounded-lg p-4">
+                                        <img src="https://readdy.ai/api/search-image?query=Elegant%20hotel%20reception%20desk%20with%20marble%20countertop%2C%20professional%20staff%20member%2C%20modern%20interior%20design%2C%20warm%20lighting%2C%20luxury%20hospitality%20environment&width=400&height=200&seq=frontdesk1&orientation=landscape" alt="Front desk" class="w-full h-32 object-cover object-top rounded">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-lg p-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-bold flex-shrink-0">3</div>
+                                <div class="flex-1">
+                                    <h3 class="font-semibold text-gray-900 mb-2">Receive Your Key Card</h3>
+                                    <p class="text-gray-600 mb-4">Our staff will provide you with your room key card and welcome packet with important information.</p>
+                                    <div class="bg-gray-100 rounded-lg p-4">
+                                        <img src="https://readdy.ai/api/search-image?query=Hotel%20key%20card%20being%20handed%20over%20by%20reception%20staff%2C%20professional%20service%20interaction%2C%20modern%20key%20card%20technology%2C%20hospitality%20customer%20service%20moment&width=400&height=200&seq=keycard1&orientation=landscape" alt="Key card" class="w-full h-32 object-cover object-top rounded">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <button id="close-modal" class="bg-secondary text-white px-8 py-3 !rounded-button whitespace-nowrap font-medium hover:bg-green-600">
+                            Complete Check-in
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Early Check-in Message -->
+                <div id="early-checkin" class="guest-step hidden p-8 text-center">
+                    <div class="w-16 h-16 flex items-center justify-center mx-auto mb-6 bg-yellow-100 rounded-full">
+                        <i class="ri-time-line text-yellow-600 text-2xl"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900 mb-4">Thank You!</h1>
+                    <p class="text-gray-600 mb-8">Your check-in date is December 15, 2024. Please return to this page on your check-in date for detailed instructions.</p>
+                    <div class="bg-gray-50 rounded-lg p-6">
+                        <h3 class="font-semibold text-gray-900 mb-2">Booking Details</h3>
+                        <div class="text-sm text-gray-600 space-y-1">
+                            <p><strong>Property:</strong> Ocean View Suite</p>
+                            <p><strong>Check-in:</strong> December 15, 2024</p>
+                            <p><strong>Check-out:</strong> December 18, 2024</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script id="navigation-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('nav a[href^="#"]');
+            const sections = document.querySelectorAll('.section-content');
+
+            function showSection(targetId) {
+                sections.forEach(section => section.classList.add('hidden'));
+                sidebarLinks.forEach(link => {
+                    link.classList.remove('bg-primary', 'text-white');
+                    link.classList.add('text-gray-700', 'hover:bg-gray-100');
+                });
+
+                const targetSection = document.getElementById(targetId + '-content');
+                const targetLink = document.querySelector(`a[href="#${targetId}"]`);
+                
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                
+                if (targetLink) {
+                    targetLink.classList.add('bg-primary', 'text-white');
+                    targetLink.classList.remove('text-gray-700', 'hover:bg-gray-100');
+                }
+            }
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+        });
+    </script>
+
+    <script id="form-interactions-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            let answerCount = 2;
+
+            const addAnswerBtn = document.getElementById('add-answer-btn');
+            const answersContainer = document.getElementById('answers-container');
+
+            if (addAnswerBtn && answersContainer) {
+                addAnswerBtn.addEventListener('click', function() {
+                    answerCount++;
+                    const newAnswer = document.createElement('div');
+                    newAnswer.className = 'answer-option bg-gray-50 p-4 rounded-lg';
+                    newAnswer.innerHTML = `
+                        <div class="flex items-center space-x-4">
+                            <div class="w-6 h-6 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium">${answerCount}</div>
+                            <input type="text" class="flex-1 px-3 py-2 border border-gray-200 rounded-lg text-sm" placeholder="Answer option">
+                            <select class="px-3 py-2 border border-gray-200 rounded-lg text-sm">
+                                <option>Select instruction page</option>
+                                <option>Standard Check-in Instructions</option>
+                                <option>VIP Check-in Instructions</option>
+                                <option>Late Check-in Instructions</option>
+                            </select>
+                            <button class="text-red-500 hover:text-red-600 p-2 delete-answer">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-delete-bin-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    `;
+                    answersContainer.appendChild(newAnswer);
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.delete-answer')) {
+                    e.target.closest('.answer-option').remove();
+                }
+            });
+
+            let stepCount = 2;
+            const addStepBtn = document.getElementById('add-step-btn');
+            const stepsContainer = document.getElementById('steps-container');
+
+            if (addStepBtn && stepsContainer) {
+                addStepBtn.addEventListener('click', function() {
+                    stepCount++;
+                    const newStep = document.createElement('div');
+                    newStep.className = 'step-item border border-gray-200 rounded-lg p-6';
+                    newStep.innerHTML = `
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 flex items-center justify-center bg-primary text-white rounded-full text-sm font-medium flex-shrink-0">${stepCount}</div>
+                            <div class="flex-1 space-y-4">
+                                <input type="text" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium" placeholder="Step title">
+                                <textarea class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm resize-none" rows="3" placeholder="Step description and instructions"></textarea>
+                                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                                    <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4 text-gray-400">
+                                        <i class="ri-image-line text-2xl"></i>
+                                    </div>
+                                    <p class="text-sm text-gray-600 mb-2">Upload step image</p>
+                                    <button class="text-primary hover:text-blue-600 text-sm font-medium">Choose file</button>
+                                </div>
+                            </div>
+                            <button class="text-red-500 hover:text-red-600 p-2 flex-shrink-0 delete-step">
+                                <div class="w-4 h-4 flex items-center justify-center">
+                                    <i class="ri-delete-bin-line"></i>
+                                </div>
+                            </button>
+                        </div>
+                    `;
+                    stepsContainer.appendChild(newStep);
+                });
+            }
+
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.delete-step')) {
+                    e.target.closest('.step-item').remove();
+                }
+            });
+        });
+    </script>
+
+    <script id="guest-experience-script">
+        document.addEventListener('DOMContentLoaded', function() {
+            const guestModal = document.getElementById('guest-modal');
+            const guestSteps = document.querySelectorAll('.guest-step');
+            const continueBtn = document.getElementById('continue-to-question');
+            const answerBtns = document.querySelectorAll('.answer-btn');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            function showGuestStep(stepId) {
+                guestSteps.forEach(step => step.classList.add('hidden'));
+                const targetStep = document.getElementById(stepId);
+                if (targetStep) {
+                    targetStep.classList.remove('hidden');
+                }
+            }
+
+            function openGuestModal() {
+                guestModal.classList.remove('hidden');
+                showGuestStep('guest-landing');
+            }
+
+            function closeGuestModal() {
+                guestModal.classList.add('hidden');
+            }
+
+            if (continueBtn) {
+                continueBtn.addEventListener('click', function() {
+                    showGuestStep('guest-question');
+                });
+            }
+
+            answerBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    showGuestStep('guest-instructions');
+                });
+            });
+
+            if (closeModalBtn) {
+                closeModalBtn.addEventListener('click', closeGuestModal);
+            }
+
+            guestModal.addEventListener('click', function(e) {
+                if (e.target === guestModal) {
+                    closeGuestModal();
+                }
+            });
+
+            document.querySelectorAll('button[class*="Copy Link"]').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    openGuestModal();
+                });
+            });
+
+            const copyLinkBtns = document.querySelectorAll('button');
+            copyLinkBtns.forEach(btn => {
+                if (btn.textContent.trim().includes('Copy Link')) {
+                    btn.addEventListener('click', openGuestModal);
+                }
+            });
+        });
+    </script>
+
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = '2abUONfYX1acsPtUVk4p9A';
+    window.host = 'readdy.ai';
+</script>
+</body>
+</html>
